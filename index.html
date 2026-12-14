@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Щит Капитала — Личная финансовая безопасность</title>
+  <style>
+    /* =========================================
+       1. ПЕРЕМЕННЫЕ И БАЗОВЫЕ СТИЛИ
+       ========================================= */
+    :root {
+      --bg-main: #080c14;
+      --bg-card: #101726;
+      --bg-card-hover: #162035;
+      --bg-glass: rgba(16, 23, 38, 0.85);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-green: #10b981;
+      --accent-green-glow: rgba(16, 185, 129, 0.25);
+      --accent-cyan: #06b6d4;
+      --accent-amber: #f59e0b;
+      --accent-red: #ef4444;
+      --border-color: rgba(148, 163, 184, 0.14);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.08), transparent 35%);
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =========================================
+       2. НАВИГАЦИЯ (ШАПКА)
+       ========================================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #041014;
+      font-weight: 900;
+      box-shadow: 0 0 18px var(--accent-green-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-green);
+    }
+
+    .btn-sos-nav {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5 !important;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-weight: 600 !important;
+    }
+
+    .btn-sos-nav:hover {
+      background: var(--accent-red);
+      color: #fff !important;
+    }
+
+    /* =========================================
+       3. ПЕРВЫЙ ЭКРАН (HERO)
+       ========================================= */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 99px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--accent-green);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 820px;
+      margin: 0 auto 20px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.12rem;
+      max-width: 640px;
+      margin: 0 auto 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.98rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-green), #059669);
+      color: #03150e;
+      box-shadow: 0 8px 25px var(--accent-green-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    /* =========================================
+       4. ОБЩИЕ ЗАГОЛОВКИ СЕКЦИЙ
+       ========================================= */
+    section {
+      padding: 70px 0;
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+    }
+
+    .section-tag {
+      color: var(--accent-cyan);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      margin-top: 8px;
+      max-width: 620px;
+    }
+
+    /* =========================================
+       5. РАДАР УГРОЗ (ВКЛАДКИ)
+       ========================================= */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      border-color: rgba(6, 182, 212, 0.4);
+    }
+
+    .tab-btn.active {
+      background: rgba(6, 182, 212, 0.14);
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+    }
+
+    .threat-panel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .threat-panel.active {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .threat-panel h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .threat-desc {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .flag-box {
+      background: rgba(239, 68, 68, 0.08);
+      border-left: 3px solid var(--accent-red);
+      padding: 16px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+
+    .flag-box h4 {
+      color: #fca5a5;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .flag-box ul, .defense-box ul {
+      padding-left: 18px;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .flag-box li, .defense-box li {
+      margin-bottom: 6px;
+    }
+
+    .defense-box {
+        background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 22px;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .defense-box h4 {
+      color: var(--accent-green);
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    /* =========================================
+       6. ЗОЛОТОЙ СТАНДАРТ ЗАЩИТЫ (КАРТОЧКИ)
+       ========================================= */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(16, 185, 129, 0.35);
+      background: var(--bg-card-hover);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--accent-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* =========================================
+       7. ТРЕНАЖЕР «РАСПОЗНАЙ МОШЕННИКА» (КВИЗ)
+       ========================================= */
+    .quiz-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .quiz-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(148, 163, 184, 0.15);
+      border-radius: 99px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan));
+      transition: width 0.3s ease;
+    }
+
+    .scenario-card {
+      background: rgba(8, 12, 20, 0.65);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 22px;
+      font-size: 1.04rem;
+    }
+
+    .scenario-source {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      margin-bottom: 8px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 12px;
+    }
+
+    .quiz-option {
+      text-align: left;
+      background: var(--bg-card-hover);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.1);
+    }
+
+    .quiz-option.correct {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--accent-green);
+      color: #a7f3d0;
+    }
+
+    .quiz-option.wrong {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: var(--accent-red);
+      color: #fecaca;
+    }
+
+    .quiz-feedback {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(148, 163, 184, 0.08);
+      font-size: 0.94rem;
+      display: none;
+    }
+
+    .quiz-controls {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* =========================================
+       8. ИНТЕРАКТИВНЫЙ ЧЕК-ЛИСТ БЕЗОПАСНОСТИ
+      ========================================= */
+    .checklist-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .check-items {
+      display: grid;
+      gap: 12px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .check-item:hover {
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--text-muted);
+      margin-top: 2px;
+      cursor: pointer;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .check-item input[type="checkbox"]:checked {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      content: "✓";
+      position: absolute;
+      color: #03150e;
+      font-weight: 900;
+      font-size: 14px;
+      left: 4px;
+      top: -1px;
+    }
+
+    .check-item-title {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .check-item-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .score-panel {
+      position: sticky;
+      top: 94px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      text-align: center;
+    }
+
+    .score-circle {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: conic-gradient(var(--accent-green) 0%, rgba(148, 163, 184, 0.15) 0%);
+      position: relative;
+    }
+
+    .score-circle::before {
+      content: "";
+      position: absolute;
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: var(--bg-card);
+    }
+
+    .score-value {
+      position: relative;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .score-label {
+      position: relative;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .score-status {
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .score-advice {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-align: left;
+      background: rgba(8, 12, 20, 0.5);
+      padding: 14px;
+      border-radius: var(--radius-md);
+      margin-top: 16px;
+    }
+
+    /* =========================================
+       9. SOS-ПРОТОКОЛ (ЭКСТРЕННЫЕ ДЕЙСТВИЯ)
+       ========================================= */
+    .sos-section {
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.06), transparent);
+      border-top: 1px solid rgba(239, 68, 68, 0.25);
+    }
+
+    .sos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .sos-step {
+      background: var(--bg-card);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .sos-num {
+      display: inline-block;
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .sos-step h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .sos-step p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       10. ПОДВАЛ (FOOTER) И АДАПТИВНОСТЬ
+      ========================================= */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 36px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+      }
+      .threat-panel.active,
+      .checklist-layout {
+        grid-template-columns: 1fr;
+      }
+      .score-panel {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= ШАПКА САЙТА ================= -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-icon">🛡️</span>
+        Щит Капитала
+      </a>
+      <ul class="nav-links">
+        <li><a href="#threats">Радар угроз</a></li>
+        <li><a href="#rules">Правила защиты</a></li>
+        <li><a href="#simulator">Тренажер</a></li>
+        <li><a href="#checklist">Аудит защиты</a></li>
+        <li><a href="#sos" class="btn-sos-nav">SOS-протокол</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ================= ГЛАВНЫЙ ЭКРАН ================= -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge">● Практикум по цифровой и финансовой гигиене</div>
+      <h1>Защитите свои деньги от <span>социальной инженерии</span> и киберугроз</h1>
+      <p>
+        Самое уязвимое звено в банковской безопасности — не шифрование серверов, а эмоции человека.
+        Изучите актуальные схемы обмана, проверьте свою интуицию на тренажере и настройте надежный контур защиты за 10 минут.
+      </p>
+      <div class="hero-actions">
+        <a href="#simulator" class="btn btn-primary">Пройти тренажер мошенников</a>
+        <a href="#checklist" class="btn btn-secondary">Оценить свою защиту</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= РАДАР УГРОЗ ================= -->
+  <section id="threats">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Аналитика рисков</span>
+        <h2>Радар современных финансовых угроз</h2>
+        <p>Выберите категорию атаки, чтобы увидеть психологические триггеры злоумышленников и методы противодействия.</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="social">Социальная инженерия</button>
+        <button class="tab-btn" data-tab="phishing">Фишинг и дипфейки</button>
+        <button class="tab-btn" data-tab="malware">Вредоносные APK и доступ</button>
+        <button class="tab-btn" data-tab="invest">Псевдоинвестиции</button>
+      </div>
+
+      <!-- Вкладка 1 -->
+      <div class="threat-panel active" id="tab-social">
+        <div>
+          <h3>Звонки от «службы безопасности», операторов и ведомств</h3>
+          <p class="threat-desc">
+            Злоумышленники создают искусственный дефицит времени и страх потери денег или свободы. Легенды меняются: продление договора связи, перерасчет пенсии, «безопасный счет» или посылка на почте.
+          </p>
+          <div class="flag-box">
+            <h4>Красные флаги:</h4>
+            <ul>
+              <li>Требование никому не рассказывать о звонке («подписка о неразглашении»).</li>
+              <li>Просьба продиктовать код из SMS или push-уведомления.</li>
+              <li>Перевод разговора из обычного звонка в мессенджер с логотипом банка или ведомства.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="defense-box">
+          <h4>Как защититься:</h4>
+          <ul>
+            <li>Кладите трубку при любом упоминании денег, кодов или «безопасных счетов».</li>
+            <li>Перезванивайте в банк самостоятельно по номеру с обратной стороны карты.</li>
+            <li>Установите бесплатный определитель номера от крупного банка или оператора связи.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Вкладка 2 -->
+      <div class="threat-panel" id="tab-phishing">
+        <div>
+          <h3>Поддельные сайты, голосовые кружки и дипфейки</h3>
+      <p class="threat-desc">
+            Взлом аккаунтов в мессенджерах с последующей рассылкой просьб «одолжить до завтра» или «проголосовать за племянницу в конкурсе». Нейросети позволяют подделать голос и даже видеосообщение знакомого.
+          </p>
+          <div class="flag-box">
+            <h4>Красные флаги:</h4>
+            <ul>
+              <li>Ссылка для голосования требует ввести номер телефона и код подтверждения входа.</li>
+              <li>Знакомый просит перевести деньги на карту третьего лица («моя заблокирована»).</li>
+              <li>Странный домен сайта (например, bank-online-auth.ru вместо официального).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="defense-box">
+          <h4>Как защититься:</h4>
+          <ul>
+            <li>Включите облачный пароль (двухфакторную аутентификацию) во всех мессенджерах.</li>
+            <li>При просьбе одолжить деньги — позвоните человеку по обычной сотовой связи.</li>
+            <li>Сохраните сайты банков и госсервисов в закладки браузера и не переходите по ссылкам из поиска с пометкой «Реклама».</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Вкладка 3 -->
+      <div class="threat-panel" id="tab-malware">
+        <div>
+          <h3>Вредоносные файлы и программы удаленного доступа</h3>
+          <p class="threat-desc">
+            Мошенники просят установить «приложение для защиты счета», «антивирус банка» или «программу для видеосвязи» (AnyDesk, RustDesk, TeamViewer), а также присылают файлы с расширением .apk под видом фото или открытки.
+          </p>
+          <div class="flag-box">
+            <h4>Красные флаги:</h4>
+            <ul>
+              <li>В мессенджере приходит файл «Фото_архив.apk» или «Повестка.apk».</li>
+              <li>Собеседник просит включить демонстрацию экрана в мессенджере во время входа в банк.</li>
+              <li>Приложение запрашивает доступ к «Специальным возможностям» (Accessibility) на Android.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="defense-box">
+          <h4>Как защититься:</h4>
+          <ul>
+            <li>Никогда не устанавливайте приложения из файлов, присланных в чатах.</li>
+            <li>Запретите установку из неизвестных источников в настройках смартфона.</li>
+            <li>Никому и никогда не включайте демонстрацию экрана при открытых банковских приложениях и SMS.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Вкладка 4 -->
+      <div class="threat-panel" id="tab-invest">
+        <div>
+          <h3>Финансовые пирамиды и лжеброкеры</h3>
+          <p class="threat-desc">
+            Обещания гарантированной высокой доходности на арбитраже криптовалют, «закрытых торгах» или инсайдерских сигналах. Сначала жертве дают вывести небольшую прибыль, чтобы усыпить бдительность и выманить крупную сумму.
+          </p>
+          <div class="flag-box">
+            <h4>Красные флаги:</h4>
+            <ul>
+              <li>Гарантия доходности выше ключевой ставки в несколько раз без риска.</li>
+              <li>Пополнение брокерского счета переводами по номеру карты физическим лицам (дропам).</li>
+              <li>Требование оплатить «налог», «страховку» или «комиссию за разморозку» перед выводом средств.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="defense-box">
+          <h4>Как защититься:</h4>
+          <ul>
+            <li>Проверяйте лицензию брокера в реестре Центрального банка перед переводом средств.</li>
+            <li>Помните: налоги с брокерского счета удерживаются автоматически при выводе, отдельные переводы не требуются.</li>
+            <li>Не берите кредиты для «увеличения торгового плеча» по совету «персонального аналитика».</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ПРАВИЛА БЕЗОПАСНОСТИ ================= -->
+  <section id="rules">
+    <div class="container">
+      <div class="section-header">
+      <span class="section-tag">Архитектура защиты</span>
+        <h2>6 правил финансовой неуязвимости</h2>
+        <p>Системные настройки, которые блокируют большинство атак еще до того, как вам придется принимать решение.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">💳</div>
+          <h3>Принцип трех счетов</h3>
+          <p>Храните основные сбережения на отдельном накопительном счете, зарплату — на основной карте, а для покупок в интернете и подписок используйте виртуальную карту с нулевым балансом.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🚫</div>
+          <h3>Самозапрет на кредиты</h3>
+          <p>Оформите самозапрет на выдачу потребительских кредитов и займов через портал Госуслуг. Даже если злоумышленники получат доступ к вашим данным, оформить кредит дистанционно не выйдет.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔐</div>
+          <h3>Уникальные пароли и 2FA</h3>
+          <p>Один сервис — один сложный пароль в менеджере паролей. Для почты, Госуслуг и мессенджеров включите двухфакторную аутентификацию через приложение-генератор кодов (TOTP).</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📉</div>
+          <h3>Суточные лимиты по картам</h3>
+          <p>Установите в приложении банка строгий дневной лимит на переводы, снятие наличных и онлайн-покупки в пределах ваших обычных ежедневных трат.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📱</div>
+          <h3>Защита SIM-карты</h3>
+          <p>Поставьте PIN-код на саму SIM-карту и запрет на перевыпуск SIM по доверенности в салоне связи. Это защитит от перехвата SMS при краже телефона или атаке на оператора.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⏸️</div>
+          <h3>Правило 15 минут паузы</h3>
+          <p>Любое финансовое решение, принятое в состоянии спешки, страха или эйфории, с высокой вероятностью ошибочно. Возьмите 15 минут тишины и посоветуйтесь с близкими.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ТРЕНАЖЕР (КВИЗ) ================= -->
+  <section id="simulator">
+    <div class="container">
+      <div class="section-header" style="text-align: center;">
+        <span class="section-tag">Интерактивный практикум</span>
+        <h2>Тренажер «Распознай мошенника»</h2>
+        <p style="margin: 8px auto 0;">Разберите 5 реальных сценариев и проверьте, сможете ли вы сохранить холодный рассудок под давлением.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div class="quiz-top">
+          <span id="quiz-counter">Ситуация 1 из 5</span>
+          <span id="quiz-score-label">Верных решений: 0</span>
+        </div>
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quiz-progress"></div>
+        </div>
+
+        <div id="quiz-content">
+          <div class="scenario-card">
+            <span class="scenario-source" id="scenario-source">Звонок по телефону</span>
+            <p id="scenario-text">Загрузка сценария...</p>
+          </div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+          <div class="quiz-controls">
+            <button class="btn btn-primary" id="quiz-next-btn" style="display: none;">Следующая ситуация →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ЧЕК-ЛИСТ БЕЗОПАСНОСТИ ================= -->
+  <section id="checklist">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Самодиагностика</span>
+        <h2>Индекс вашей защищенности</h2>
+        <p>Отметьте пункты, которые у вас уже настроены, чтобы рассчитать текущий уровень безопасности.</p>
+      </div>
+
+      <div class="checklist-layout">
+        <div class="check-items" id="checklist-container">
+      <label class="check-item">
+            <input type="checkbox" data-weight="15" />
+            <div>
+              <span class="check-item-title">Включен облачный пароль (2FA) в мессенджерах</span>
+              <span class="check-item-sub">Защищает аккаунт от угона даже при перехвате SMS-кода.</span>
+            </div>
+          </label>
+
+          <label class="check-item">
+            <input type="checkbox" data-weight="20" />
+            <div>
+              <span class="check-item-title">Оформлен самозапрет на кредиты на Госуслугах</span>
+              <span class="check-item-sub">Блокирует дистанционное оформление займов на ваше имя.</span>
+            </div>
+          </label>
+
+          <label class="check-item">
+            <input type="checkbox" data-weight="15" />
+            <div>
+              <span class="check-item-title">Используется отдельная виртуальная карта для онлайн-оплат</span>
+              <span class="check-item-sub">Основной счет не привязан к маркетплейсам и подпискам.</span>
+            </div>
+          </label>
+
+          <label class="check-item">
+            <input type="checkbox" data-weight="15" />
+            <div>
+              <span class="check-item-title">Установлены суточные лимиты на переводы и снятие</span>
+              <span class="check-item-sub">Ограничивает максимальный ущерб при компрометации карты.</span>
+            </div>
+          </label>
+
+          <label class="check-item">
+            <input type="checkbox" data-weight="15" />
+            <div>
+              <span class="check-item-title">Уникальные пароли для почты и банков в менеджере паролей</span>
+              <span class="check-item-sub">Утечка пароля на одном сайте не откроет доступ к финансам.</span>
+            </div>
+          </label>
+
+          <label class="check-item">
+            <input type="checkbox" data-weight="10" />
+            <div>
+              <span class="check-item-title">Установлен PIN-код на SIM-карту и запрет перевыпуска без паспорта</span>
+              <span class="check-item-sub">Защита от физической кражи телефона и подмены SIM.</span>
+            </div>
+          </label>
+
+          <label class="check-item">
+            <input type="checkbox" data-weight="10" />
+            <div>
+              <span class="check-item-title">Подключен определитель спам-звонков</span>
+              <span class="check-item-sub">Предупреждает о массовых обзвонах мошенников до ответа.</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="score-panel">
+          <div class="score-circle" id="score-circle">
+            <span class="score-value" id="score-value">0%</span>
+            <span class="score-label">защита</span>
+          </div>
+          <div class="score-status" id="score-status">Базовый контур не настроен</div>
+          <p style="font-size: 0.9rem; color: var(--text-muted);" id="score-desc">
+            Ваши счета уязвимы для типовых сценариев социальной инженерии и утечек данных.
+          </p>
+          <div class="score-advice" id="score-advice">
+            <strong>Приоритетный шаг:</strong> Оформите самозапрет на кредиты и включите двухфакторную аутентификацию в мессенджерах.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SOS-ПРОТОКОЛ ================= -->
+  <section id="sos" class="sos-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" style="color: #fca5a5;">Экстренный алгоритм</span>
+        <h2>SOS-протокол: если вы назвали код или потеряли карту</h2>
+        <p>Первые 15 минут решают всё. Действуйте строго по порядку, не поддаваясь панике.</p>
+      </div>
+
+      <div class="sos-grid">
+        <div class="sos-step">
+          <span class="sos-num">ШАГ 1 · 0–2 мин</span>
+          <h3>Заблокируйте карты и доступ</h3>
+      <p>Немедленно заморозьте карты и доступ в онлайн-банк через приложение или позвонив на горячую линию по номеру с обратной стороны карты.</p>
+        </div>
+
+        <div class="sos-step">
+          <span class="sos-num">ШАГ 2 · 3–5 мин</span>
+          <h3>Смените пароли и завершите сессии</h3>
+          <p>Если код был от Госуслуг или почты — срочно смените пароль и нажмите «Выйти на всех устройствах» в настройках безопасности.</p>
+        </div>
+
+        <div class="sos-step">
+          <span class="sos-num">ШАГ 3 · 6–10 мин</span>
+          <h3>Зафиксируйте обращение в банк</h3>
+          <p>Официально сообщите оператору банка о несанкционированной операции (по закону № 161-ФЗ уведомить банк нужно не позднее следующего дня).</p>
+        </div>
+
+        <div class="sos-step">
+          <span class="sos-num">ШАГ 4 · 10–15 мин</span>
+          <h3>Подайте заявление в полицию</h3>
+          <p>Сохраните скриншоты переписок, номера телефонов и выписку по счету. Зарегистрируйте заявление в отделении полиции и получите талон-уведомление.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ПОДВАЛ ================= -->
+  <footer>
+    <div class="container">
+      <p>«Щит Капитала» — образовательный гид по личной финансовой безопасности. Не является индивидуальной инвестиционной или юридической рекомендацией.</p>
+    </div>
+  </footer>
+
+  <!-- ================= СКРИПТЫ ИНТЕРАКТИВА ================= -->
+  <script>
+    // 1. Логика переключения вкладок «Радар угроз»
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const threatPanels = document.querySelectorAll('.threat-panel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        threatPanels.forEach(p => p.classList.remove('active'));
+
+        btn.classList.add('active');
+        const targetId = 'tab-' + btn.dataset.tab;
+        document.getElementById(targetId).classList.add('active');
+      });
+    });
+
+    // 2. Данные и логика для тренажера «Распознай мошенника»
+    const quizData = [
+      {
+        source: "Звонок от «оператора связи»",
+        text: "«Здравствуйте! Срок действия вашего договора на номер телефона истекает сегодня. Чтобы номер не заблокировали, нужно продлить его бесплатно прямо сейчас — продиктуйте 4-значный код из SMS».",
+        options: [
+          "Продиктую код, чтобы не остаться без связи и привязанных банков",
+          "Положу трубку: договоры сотовой связи бессрочны, а код нужен для входа в личный кабинет или Госуслуги",
+          "Попрошу прислать скан паспорта оператора для подтверждения"
+        ],
+        correct: 1,
+        explanation: "Верно! Договоры на услуги связи заключаются бессрочно и никогда не продлеваются по телефону через SMS-коды. Код из SMS дает доступ к вашему кабинету оператора или порталу Госуслуг."
+      },
+      {
+        source: "Сообщение в мессенджере от коллеги",
+        text: "«Привет! Поддержи, пожалуйста, мою племянницу в детском конкурсе рисунков, не хватает 3 голосов до победы! Вот ссылка: kids-art-vote2026.ru».",
+        options: [
+          "Перейду по ссылке и введу номер телефона с кодом для подтверждения голоса",
+          "Свяжусь с коллегой по обычному телефону и не буду вводить данные на стороннем сайте",
+          "Перешлю ссылку в общий рабочий чат, чтобы помочь быстрее"
+        ],
+        correct: 1,
+        explanation: "Отлично! Это классический фишинг для угона аккаунта в мессенджере. После ввода номера и кода злоумышленники получают полный доступ к вашей переписке и контактам."
+      },
+      {
+        source: "Звонок из «службы доставки»",
+        text: "«Вам оформлена заказная посылка с оплаченной доставкой. Курьер уже в районе, но в накладной не указан номер квартиры. Назовите код из SMS от курьерской службы для уточнения адреса».",
+        options: [
+          "Назову код, ведь я действительно жду заказ с маркетплейса",
+          "Откажусь называть любые коды: курьеру не нужен код подтверждения для уточнения квартиры",
+          "Назову адрес и продиктую код только если он от известного магазина"
+        ],
+        correct: 1,
+        explanation: "Правильно! Мошенники подгадывают звонок под реальные заказы. Любой код из SMS — это ключ авторизации, а не «номер накладной»."
+      },
+      {
+        source: "SMS о списании средств",
+        text: "Приходит SMS с незнакомого номера: «С вашей карты *4812 списано 24 900 руб. (Покупка OZON). Если операцию совершали не вы, срочно позвоните в службу безопасности: +7 (495) 000-XX-XX».",
+        options: [
+          "Срочно позвоню по номеру из SMS, чтобы отменить операцию",
+          "Не буду звонить по номеру из SMS — открою официальное приложение банка и проверю баланс",
+          "Отвечу на SMS словом «ОТМЕНА»"
+        ],
+        correct: 1,
+        explanation: "Верное решение! Номер в SMS принадлежит колл-центру мошенников. Проверять операции нужно исключительно в официальном приложении банка или по номеру с оборота карты."
+      },
+      {
+        source: "Видеозвонок от «сотрудника Центробанка»",
+        text: "«На ваше имя прямо сейчас в другом городе пытаются оформить кредит по доверенности. Чтобы аннулировать заявку, нужно срочно перевести ваши сбережения на специальный защищенный счет ЦБ».",
+        options: [
+          "Переведу деньги, чтобы опередить преступников",
+          "Прерву разговор: Центробанк не работает с физическими лицами и не открывает «безопасных счетов»",
+          "Попрошу прислать удостоверение сотрудника в мессенджер"
+        ],
+        correct: 1,
+        explanation: "Абсолютно верно! Банк России не обслуживает счета граждан, не звонит по мессенджерам и не существует никаких «безопасных» или «резервных» счетов."
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const scenarioSourceEl = document.getElementById('scenario-source');
+    const scenarioTextEl = document.getElementById('scenario-text');
+    const optionsEl = document.getElementById('quiz-options');
+    const feedbackEl = document.getElementById('quiz-feedback');
+    const nextBtn = document.getElementById('quiz-next-btn');
+    const counterEl = document.getElementById('quiz-counter');
+    const scoreLabelEl = document.getElementById('quiz-score-label');
+    const progressEl = document.getElementById('quiz-progress');
+
+    function renderQuestion() {
+      const item = quizData[currentQuestion];
+      counterEl.textContent = `Ситуация ${currentQuestion + 1} из ${quizData.length}`;
+      scoreLabelEl.textContent = `Верных решений: ${score}`;
+      progressEl.style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+
+      scenarioSourceEl.textContent = item.source;
+      scenarioTextEl.textContent = item.text;
+      feedbackEl.style.display = 'none';
+      nextBtn.style.display = 'none';
+      optionsEl.innerHTML = '';
+
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.textContent = optText;
+        btn.addEventListener('click', () => handleAnswer(idx, btn));
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIndex, selectedBtn) {
+      const item = quizData[currentQuestion];
+      const allBtns = optionsEl.querySelectorAll('.quiz-option');
+      allBtns.forEach(b => b.disabled = true);
+
+      if (selectedIndex === item.correct) {
+        selectedBtn.classList.add('correct');
+        score++;
+        scoreLabelEl.textContent = `Верных решений: ${score}`;
+      } else {
+        selectedBtn.classList.add('wrong');
+        allBtns[item.correct].classList.add('correct');
+      }
+
+      feedbackEl.textContent = item.explanation;
+      feedbackEl.style.display = 'block';
+      nextBtn.textContent = currentQuestion < quizData.length - 1 ? 'Следующая ситуация →' : 'Показать итог';
+      nextBtn.style.display = 'inline-flex';
+    }
+      nextBtn.addEventListener('click', () => {
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        renderQuestion();
+      } else {
+        showQuizResult();
+      }
+    });
+
+    function showQuizResult() {
+      counterEl.textContent = 'Тренировка завершена';
+      optionsEl.innerHTML = '';
+      feedbackEl.style.display = 'none';
+      nextBtn.style.display = 'none';
+
+      let verdict = '';
+      if (score === quizData.length) {
+        verdict = 'Превосходный результат! Вы уверенно распознаете психологические уловки и не поддаетесь на искусственную спешку.';
+      } else if (score >= 3) {
+        verdict = 'Хороший уровень бдительности, но в стрессовой ситуации остается риск ошибки. Обратите внимание на разборы допущенных промахов.';
+      } else {
+        verdict = 'Высокий риск попасться на уловки социальной инженерии. Запомните главное правило: при любом упоминании денег или кодов — сразу кладите трубку.';
+      }
+
+      scenarioSourceEl.textContent = `Ваш результат: ${score} из ${quizData.length}`;
+      scenarioTextEl.textContent = verdict;
+
+      const restartBtn = document.createElement('button');
+      restartBtn.className = 'btn btn-secondary';
+      restartBtn.textContent = 'Пройти тренажер заново';
+      restartBtn.addEventListener('click', () => {
+        currentQuestion = 0;
+        score = 0;
+        renderQuestion();
+      });
+      optionsEl.appendChild(restartBtn);
+    }
+
+    renderQuestion();
+
+    // 3. Интерактивный калькулятор индекса защищенности
+    const checkboxes = document.querySelectorAll('#checklist-container input[type="checkbox"]');
+    const scoreCircle = document.getElementById('score-circle');
+    const scoreValue = document.getElementById('score-value');
+    const scoreStatus = document.getElementById('score-status');
+    const scoreDesc = document.getElementById('score-desc');
+    const scoreAdvice = document.getElementById('score-advice');
+
+    function updateSecurityScore() {
+      let total = 0;
+      let firstUncheckedTitle = null;
+
+      checkboxes.forEach(cb => {
+        if (cb.checked) {
+          total += Number(cb.dataset.weight);
+        } else if (!firstUncheckedTitle) {
+          firstUncheckedTitle = cb.parentElement.querySelector('.check-item-title').textContent;
+        }
+      });
+
+      scoreValue.textContent = `${total}%`;
+
+      let color = '#ef4444';
+      if (total >= 80) {
+        color = '#10b981';
+        scoreStatus.textContent = 'Высокий уровень защиты';
+        scoreDesc.textContent = 'Ваш финансовый контур надежно эшелонирован и защищен от большинства известных угроз.';
+      } else if (total >= 45) {
+        color = '#f59e0b';
+        scoreStatus.textContent = 'Средний уровень защиты';
+        scoreDesc.textContent = 'Базовые меры приняты, но остаются уязвимости при компрометации телефона или аккаунтов.';
+      } else {
+        color = '#ef4444';
+        scoreStatus.textContent = 'Базовый контур не настроен';
+        scoreDesc.textContent = 'Ваши счета уязвимы для типовых сценариев социальной инженерии и утечек данных.';
+      }
+
+      scoreStatus.style.color = color;
+      scoreCircle.style.background = `conic-gradient(${color} ${total}%, rgba(148, 163, 184, 0.15) ${total}%)`;
+
+      if (firstUncheckedTitle) {
+        scoreAdvice.innerHTML = `<strong>Приоритетный шаг:</strong> ${firstUncheckedTitle}.`;
+      } else {
+        scoreAdvice.innerHTML = `<strong>Отлично:</strong> Все ключевые технические барьеры настроены. Поддерживайте цифровую бдительность!`;
+      }
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', updateSecurityScore));
+  </script>
+</body>
+</html>
+      
